@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New tab</title>
+<link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+  <div id="wall"></div>
+  <div id="sizer"></div>
+  <main id="board"></main>
+  <div id="guideX" class="guide gx" hidden></div>
+  <div id="guideY" class="guide gy" hidden></div>
+
+  <div id="toolbar" hidden>
+    <div class="addwrap">
+      <button id="addBtn" class="text-btn primary-ghost" type="button">＋ Add</button>
+      <div id="addMenu" class="menu" hidden>
+        <div class="menu-h">Shortcuts &amp; text</div>
+        <button data-add="group">Category of shortcuts</button>
+        <button data-add="text">Text / greeting</button>
+        <div class="menu-h">Widgets</div>
+        <button data-add="clock">Clock &amp; date</button>
+        <button data-add="weather">Weather</button>
+        <button data-add="search">Search bar</button>
+        <button data-add="todo">To-do list</button>
+        <button data-add="notes">Notes</button>
+        <button data-add="countdown">Countdown</button>
+        <button data-add="pomodoro">Focus timer</button>
+        <button data-add="calendar">Calendar</button>
+      </div>
+    </div>
+    <button id="saveBtn" class="text-btn primary" type="button" disabled>Saved</button>
+    <button id="layoutsBtn" class="text-btn" type="button">Layouts</button>
+    <button id="pageBtn" class="text-btn" type="button">Page</button>
+    <span class="sep"></span>
+    <button id="undoBtn" class="icon-btn" type="button" title="Undo (Ctrl+Z)">↶</button>
+    <button id="redoBtn" class="icon-btn" type="button" title="Redo (Ctrl+Y)">↷</button>
+    <div class="addwrap">
+      <button id="moreBtn" class="icon-btn" type="button" title="More">⋯</button>
+      <div id="moreMenu" class="menu" hidden>
+        <button id="exportBtn">Export backup</button>
+        <button id="importBtn">Import backup</button>
+      </div>
+    </div>
+    <input id="importFile" type="file" accept=".json,application/json" hidden>
+    <span class="sep"></span>
+    <button id="done" class="text-btn primary" type="button">Done</button>
+  </div>
+
+  <button id="editBtn" class="fab" type="button" title="Customize (E)" aria-label="Customize">
+    <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+  </button>
+
+  <div id="toast" hidden><span id="toastText"></span><button id="toastAction" class="toast-btn" hidden></button></div>
+
+  <dialog id="dlg">
+    <form id="form" method="dialog">
+      <h2 id="dlgTitle"></h2>
+      <div id="fields"></div>
+      <div class="actions">
+        <button id="fDelete" class="text-btn danger" type="button">Delete</button>
+        <span class="spacer"></span>
+        <button class="text-btn" value="cancel" formnovalidate>Cancel</button>
+        <button class="text-btn primary" value="ok">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="gallery">
+    <div class="gal-head">
+      <div>
+        <h2>Layouts</h2>
+        <p class="muted">Each layout is its own page. Changes are only saved to a layout when you press Save (Ctrl+S), and you can switch between layouts any time (shortcut: L).</p>
+      </div>
+      <button id="galClose" class="icon-btn" type="button" title="Close">✕</button>
+    </div>
+    <div id="galGrid"></div>
+  </dialog>
+
+  <script src="newtab.js"></script>
+  <script src="widgets.js"></script>
+  <script src="presets.js"></script>
+  <script src="layouts.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

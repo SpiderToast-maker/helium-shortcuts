@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "More Shortcuts New Tab",
+  "version": "2.0.0",
+  "description": "New tab page with unlimited shortcuts, styled like the default new tab.",
+  "chrome_url_overrides": { "newtab": "newtab.html" },
+  "permissions": ["storage", "favicon"]
+}
